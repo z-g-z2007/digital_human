@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+        .nav-tabs {
+            margin-bottom: 20px;
+        }
+        .kb-item {
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .kb-item:hover {
+            background: #f8f9fa;
+        }
+        .kb-item-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .kb-item-content {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+        .form-control {
+            margin-bottom: 10px;
+        }
+        .alert {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">灵山智能导览</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/digital_human">智能导游</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/knowledge_base">景区知识</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin">管理后台</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container admin-container">
+        <h2 class="text-center mb-4">管理后台</h2>
+        
+        <ul class="nav nav-tabs" id="adminTabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="#dashboard">数据大屏</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#knowledge">知识库管理</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#digital-human">数字人管理</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="dashboard">
+                <div class="dashboard-card">
+                    <h3>运营数据概览</h3>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">今日服务人次</h5>
+                                    <p class="card-text display-4">250</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">平均满意度</h5>
+                                    <p class="card-text display-4">4.8</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">热门问题数</h5>
+                                    <p class="card-text display-4">120</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>服务人次趋势</h3>
+                    <div class="chart-container">
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>游客满意度趋势</h3>
+                    <div class="chart-container">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>热门问题分析</h3>
+                    <div class="chart-container">
+                        <canvas id="popularQuestionsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="knowledge">
+                <div class="dashboard-card">
+                    <h3>知识库管理</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form id="kb-form">
+                                <div class="mb-3">
+                                    <label for="kb-category" class="form-label">分类</label>
+                                    <input type="text" class="form-control" id="kb-category" placeholder="请输入分类名称">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="kb-title" class="form-label">标题</label>
+                                    <input type="text" class="form-control" id="kb-title" placeholder="请输入标题">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="kb-content" class="form-label">内容</label>
+                                    <textarea class="form-control" id="kb-content" rows="3" placeholder="请输入内容"></textarea>
+                                </div>
+                                <button type="button" class="btn btn-primary" onclick="updateKnowledge()">更新知识库</button>
+                                <div id="kb-message" class="alert" style="display: none;"></div>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>知识库内容</h4>
+                            <div id="kb-list" style="max-height: 400px; overflow-y: auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="digital-human">
+                <div class="dashboard-card">
+                    <h3>数字人管理</h3>
+                    <form id="dh-form">
+                        <div class="mb-3">
+                            <label for="dh-appearance" class="form-label">外观</label>
+                            <select class="form-control" id="dh-appearance">
+                                <option value="default">默认</option>
+                                <option value="traditional">传统服饰</option>
+                                <option value="modern">现代服饰</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dh-voice" class="form-label">声音</label>
+                            <select class="form-control" id="dh-voice">
+                                <option value="female">女声</option>
+                                <option value="male">男声</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dh-emotion" class="form-label">默认表情</label>
+                            <select class="form-control" id="dh-emotion">
+                                <option value="neutral">中性</option>
+                                <option value="happy">开心</option>
+                                <option value="excited">兴奋</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="updateDigitalHuman()">更新数字人配置</button>
+                        <div id="dh-message" class="alert" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化图表
+        function initCharts() {
+            fetch('/api/analytics')
+                .then(response => response.json())
+                .then(data => {
+                    const dates = ['7天前', '6天前', '5天前', '4天前', '3天前', '2天前', '今天'];
+                    
+                    // 服务人次图表
+                    const usersCtx = document.getElementById('usersChart').getContext('2d');
+                    new Chart(usersCtx, {
+                        type: 'line',
+                        data: {
+                            labels: dates,
+                            datasets: [{
+                                label: '服务人次',
+                                data: data.daily_users,
+                                borderColor: 'rgb(75, 192, 192)',
+                                tension: 0.1
+                            }]
+                        }
+                    });
+                    
+                    // 满意度图表
+                    const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+                    new Chart(satisfactionCtx, {
+                        type: 'line',
+                        data: {
+                            labels: dates,
+                            datasets: [{
+                                label: '满意度',
+                                data: data.satisfaction,
+                                borderColor: 'rgb(255, 99, 132)',
+                                tension: 0.1
+                            }]
+                        }
+                    });
+                    
+                    // 热门问题图表
+                    const popularQuestionsCtx = document.getElementById('popularQuestionsChart').getContext('2d');
+                    new Chart(popularQuestionsCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: data.popular_questions,
+                            datasets: [{
+                                label: '提问次数',
+                                data: [120, 95, 88, 75, 60],
+                                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                });
+        }
+        
+        // 加载知识库内容
+        function loadKnowledgeBase() {
+            fetch('/api/get_kb')
+                .then(response => response.json())
+                .then(data => {
+                    const kbList = document.getElementById('kb-list');
+                    kbList.innerHTML = '';
+                    
+                    for (const category in data) {
+                        const categoryDiv = document.createElement('div');
+                        categoryDiv.innerHTML = `<h5>${category}</h5>`;
+                        kbList.appendChild(categoryDiv);
+                        
+                        const items = data[category];
+                        for (const key in items) {
+                            const item = items[key];
+                            const itemDiv = document.createElement('div');
+                            itemDiv.className = 'kb-item';
+                            itemDiv.innerHTML = `
+                                <div class="kb-item-title">${item.title || key}</div>
+                                <div class="kb-item-content">${item.content || item}</div>
+                            `;
+                            kbList.appendChild(itemDiv);
+                        }
+                    }
+                });
+        }
+        
+        // 加载数字人配置
+        function loadDigitalHumanConfig() {
+            fetch('/api/get_digital_human_config')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('dh-appearance').value = data.appearance;
+                    document.getElementById('dh-voice').value = data.voice;
+                    document.getElementById('dh-emotion').value = data.emotion;
+                });
+        }
+        
+        function updateKnowledge() {
+            const category = document.getElementById('kb-category').value;
+            const title = document.getElementById('kb-title').value;
+            const content = document.getElementById('kb-content').value;
+            const messageDiv = document.getElementById('kb-message');
+            
+            if (!category || !title || !content) {
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.textContent = '请填写所有字段';
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            fetch('/api/update_kb', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ category, title, content })
+            })
+            .then(response => response.json())
+            .then(data => {
+                messageDiv.className = 'alert alert-success';
+                messageDiv.textContent = data.message;
+                messageDiv.style.display = 'block';
+                
+                // 重新加载知识库
+                loadKnowledgeBase();
+                
+                // 清空表单
+                document.getElementById('kb-form').reset();
+            });
+        }
+        
+        function updateDigitalHuman() {
+            const appearance = document.getElementById('dh-appearance').value;
+            const voice = document.getElementById('dh-voice').value;
+            const emotion = document.getElementById('dh-emotion').value;
+            const messageDiv = document.getElementById('dh-message');
+            
+            fetch('/api/update_digital_human', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ appearance, voice, emotion })
+            })
+            .then(response => response.json())
+            .then(data => {
+                messageDiv.className = 'alert alert-success';
+                messageDiv.textContent = data.message;
+                messageDiv.style.display = 'block';
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            loadKnowledgeBase();
+            loadDigitalHumanConfig();
+            
+            // 标签页切换
+            const tabs = document.querySelectorAll('.nav-link');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有活动状态
+                    document.querySelectorAll('.nav-link').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    
+                    // 添加当前活动状态
+                    this.classList.add('active');
+                    const target = this.getAttribute('href');
+                    document.querySelector(target).classList.add('active');
+                    
+                    // 如果切换到知识库标签，重新加载内容
+                    if (target === '#knowledge') {
+                        loadKnowledgeBase();
+                    }
+                    
+                    // 如果切换到数字人标签，重新加载配置
+                    if (target === '#digital-human') {
+                        loadDigitalHumanConfig();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

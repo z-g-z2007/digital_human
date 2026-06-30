@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵山景区智能导览系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #667eea !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://youimg1.c-ctrip.com/target/01041120004haukg71B27_D_10000_1200.jpg?proc=autoorient');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(102, 126, 234, 0.3) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .btn-gold {
+            background: linear-gradient(45deg, #f7b733, #fc4a1a);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(247, 183, 51, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(247, 183, 51, 0.6);
+            color: white;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .attraction-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+        }
+        .attraction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .attraction-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .attraction-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: white;
+        }
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label {
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">🙏 灵山智能导览</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/digital_human">🤖 智能导游</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/knowledge_base">📚 景区知识</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container text-center hero-content">
+            <h1 class="hero-title">灵山胜境 智慧导览</h1>
+            <p class="hero-subtitle">AI数字人导游，带您探索千年佛教文化的瑰宝</p>
+            <a href="/digital_human" class="btn btn-gold">开启智慧之旅</a>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">核心功能</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">🎤</div>
+                            <h3 class="card-title mb-3">多模态交互</h3>
+                            <p class="card-text">支持语音和文本输入，数字人以语音、表情和口型同步方式回答，带来沉浸式体验</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">🧠</div>
+                            <h3 class="card-title mb-3">智能问答</h3>
+                            <p class="card-text">准确回答景区历史、文化、景点特色等常见问题，知识丰富，回答精准</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card p-4">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="card-title mb-3">个性化推荐</h3>
+                            <p class="card-text">根据游客兴趣推荐不同的游览路线和讲解重点，定制专属游览体验</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">灵山胜景</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="attraction-card">
+                        <div class="attraction-image" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ling%20Shan%20Giant%20Buddha%20golden%20bronze%20statue%20majestic%20Buddhist%20temple&image_size=landscape_16_9')">
+                            <div class="attraction-overlay">
+                                <h3>灵山大佛</h3>
+                                <p>88米高青铜巨佛，世界之最</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="attraction-card">
+                        <div class="attraction-image" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ling%20Shan%20Vatican%20Palace%20Buddhist%20architecture%20golden%20interior%20ornate%20design&image_size=landscape_16_9')">
+                            <div class="attraction-overlay">
+                                <h3>梵宫</h3>
+                                <p>佛教艺术殿堂，融合传统与现代</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="attraction-card">
+                        <div class="attraction-image" style="background-image: url('https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=800&h=400&fit=crop')">
+                            <div class="attraction-overlay">
+                                <h3>九龙灌浴</h3>
+                                <p>释迦牟尼诞生场景，震撼视听盛宴</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="attraction-card">
+                        <div class="attraction-image" style="background-image: url('https://images.unsplash.com/photo-1566426062348-43523f0c0f6d?w=800&h=400&fit=crop')">
+                            <div class="attraction-overlay">
+                                <h3>五印坛城</h3>
+                                <p>藏传佛教文化，神秘庄严</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="stats-section">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="stat-number">88m</div>
+                        <div class="stat-label">灵山大佛高度</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number">700+</div>
+                        <div class="stat-label">吨青铜用量</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number">7×24</div>
+                        <div class="stat-label">小时智能服务</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>灵山智能导览</h4>
+                    <p>AI数字人导游，带您探索千年佛教文化的瑰宝</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>快速链接</h4>
+                    <div class="mb-3">
+                        <a href="/digital_human" class="footer-link d-block">智能导游</a>
+                        <a href="/knowledge_base" class="footer-link d-block">景区知识</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h4>联系我们</h4>
+                    <p>地址：           </p>
+                    <p>电话：       暂无     </p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <p>&copy; 2026 灵山景区智能导览系统. </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

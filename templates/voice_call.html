@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI语音通话</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .call-container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .call-header {
+            margin-bottom: 40px;
+        }
+        .call-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .call-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+        .digital-human-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        .call-status {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .call-status.recording {
+            color: #dc3545;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0.5;
+            }
+        }
+        .voice-level-container {
+            margin: 30px 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .voice-level {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .voice-bar {
+            width: 12px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 6px;
+            transition: height 0.1s ease;
+        }
+        .call-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .call-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .call-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .call-btn.primary {
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+        }
+        .call-btn.danger {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            color: white;
+        }
+        .call-btn.secondary {
+            background: linear-gradient(45deg, #6c757d, #5a6268);
+            color: white;
+        }
+        .call-history {
+            margin-top: 30px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 15px;
+            border: 2px solid rgba(102, 126, 234, 0.1);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.5);
+        }
+        .call-message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .user-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        .ai-message {
+            background: white;
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #667eea !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">🙏 灵山智能导览</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/digital_human">🤖 智能导游</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/voice_call">📞 语音通话</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/knowledge_base">📚 景区知识</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="call-container">
+        <div class="call-header">
+            <h2 class="call-title">灵山语音助手</h2>
+            <p class="call-subtitle">正在与小灵通话中...</p>
+        </div>
+        
+        <div class="digital-human-avatar" id="digital-human-avatar">🤖</div>
+        
+        <div class="call-status" id="call-status">准备就绪</div>
+        
+        <div class="voice-level-container">
+            <div class="voice-level" id="voice-level">
+                <div class="voice-bar" style="height: 10px;"></div>
+                <div class="voice-bar" style="height: 20px;"></div>
+                <div class="voice-bar" style="height: 30px;"></div>
+                <div class="voice-bar" style="height: 20px;"></div>
+                <div class="voice-bar" style="height: 10px;"></div>
+            </div>
+        </div>
+        
+        <div class="call-history" id="call-history">
+            <div class="call-message ai-message">
+                <strong>小灵</strong>: 您好！欢迎来到灵山景区，我是您的智能导游小灵。有什么可以帮助您的吗？
+            </div>
+        </div>
+        
+        <div class="call-controls">
+            <button class="call-btn secondary" onclick="muteCall()" id="mute-btn">🔇</button>
+            <button class="call-btn primary" onclick="startRecording()" id="record-btn">🎤</button>
+            <button class="call-btn danger" onclick="endCall()">📞</button>
+        </div>
+    </div>
+
+    <script>
+        let isRecording = false;
+        let isMuted = false;
+        let voiceLevelInterval;
+        let recognition;
+        
+        function startRecording() {
+            const recordBtn = document.getElementById('record-btn');
+            const callStatus = document.getElementById('call-status');
+            
+            if (!isRecording) {
+                isRecording = true;
+                recordBtn.innerHTML = '⏹️';
+                callStatus.textContent = '正在录音...';
+                callStatus.classList.add('recording');
+                
+                // 开始语音音量动画
+                startVoiceLevelAnimation();
+                
+                // 检查浏览器是否支持Web Speech API
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    recognition = new SpeechRecognition();
+                    recognition.lang = 'zh-CN';
+                    recognition.interimResults = false;
+                    
+                    recognition.onstart = function() {
+                        console.log('语音识别开始');
+                    };
+                    
+                    recognition.onresult = function(event) {
+                        const voiceResult = event.results[0][0].transcript;
+                        processVoiceInput(voiceResult);
+                    };
+                    
+                    recognition.onerror = function(event) {
+                        console.error('语音识别错误:', event.error);
+                        stopRecording();
+                        addMessage('ai', '抱歉，语音识别失败，请重试。');
+                    };
+                    
+                    recognition.onend = function() {
+                        if (isRecording) {
+                            stopRecording();
+                        }
+                    };
+                    
+                    recognition.start();
+                } else {
+                    // 不支持Web Speech API时使用模拟
+                    setTimeout(() => {
+                        stopRecording();
+                        const voiceResult = "灵山大佛有多高？";
+                        processVoiceInput(voiceResult);
+                    }, 3000);
+                }
+            } else {
+                stopRecording();
+            }
+        }
+        
+        function stopRecording() {
+            const recordBtn = document.getElementById('record-btn');
+            const callStatus = document.getElementById('call-status');
+            
+            isRecording = false;
+            recordBtn.innerHTML = '🎤';
+            callStatus.textContent = '准备就绪';
+            callStatus.classList.remove('recording');
+            
+            // 停止语音音量动画
+            stopVoiceLevelAnimation();
+            
+            // 停止语音识别
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+        
+        function processVoiceInput(voiceResult) {
+            addMessage('user', voiceResult);
+            
+            // 模拟AI思考时间
+            setTimeout(() => {
+                fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: voiceResult,
+                        type: 'voice'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    addMessage('ai', data.response);
+                    // 朗读回答
+                    speakResponse(data.response);
+                });
+            }, 1000);
+        }
+        
+        function addMessage(type, content) {
+            const callHistory = document.getElementById('call-history');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `call-message ${type}-message`;
+            
+            let sender = type === 'user' ? '您' : '小灵';
+            
+            messageDiv.innerHTML = `
+                <strong>${sender}</strong>: ${content}
+            `;
+            
+            callHistory.appendChild(messageDiv);
+            callHistory.scrollTop = callHistory.scrollHeight;
+        }
+        
+        function startVoiceLevelAnimation() {
+            const voiceBars = document.querySelectorAll('.voice-bar');
+            voiceLevelInterval = setInterval(() => {
+                voiceBars.forEach(bar => {
+                    const height = Math.random() * 40 + 10;
+                    bar.style.height = height + 'px';
+                });
+            }, 100);
+        }
+        
+        function stopVoiceLevelAnimation() {
+            if (voiceLevelInterval) {
+                clearInterval(voiceLevelInterval);
+                voiceLevelInterval = null;
+            }
+            const voiceBars = document.querySelectorAll('.voice-bar');
+            voiceBars.forEach(bar => {
+                bar.style.height = '10px';
+            });
+        }
+        
+        function speakResponse(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        function muteCall() {
+            const muteBtn = document.getElementById('mute-btn');
+            isMuted = !isMuted;
+            muteBtn.innerHTML = isMuted ? '🔊' : '🔇';
+        }
+        
+        function endCall() {
+            stopRecording();
+            window.location.href = '/digital_human';
+        }
+        
+        // 页面加载时的欢迎语
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                speakResponse('您好！欢迎来到灵山景区，我是您的智能导游小灵。有什么可以帮助您的吗？');
+            }, 1000);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

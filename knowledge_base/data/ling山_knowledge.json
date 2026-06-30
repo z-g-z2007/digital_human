@@ -1,0 +1,70 @@
+{
+  "景点信息": {
+    "灵山大佛": {
+      "title": "灵山大佛",
+      "content": "灵山大佛是无锡的标志性景点，高88米，是世界上最高的青铜佛像之一。大佛采用锡青铜材料铸造，总用铜量达700余吨。大佛右手施无畏印，左手施与愿印，寓意着给予众生勇气和希望。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ling%20Shan%20Giant%20Buddha%20bronze%20statue%20scenic%20view&image_size=landscape_16_9",
+      "audio": "/static/audio/ling山_buddha.mp3"
+    },
+    "梵宫": {
+      "title": "梵宫",
+      "content": "灵山梵宫是一座融合了传统与现代元素的佛教建筑，内部装饰精美。梵宫建筑面积达7万余平方米，内部设有佛教文化艺术展示区、会议中心等。其建筑风格融合了中国传统建筑与西方哥特式建筑元素，是灵山景区的重要组成部分。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ling%20Shan%20Vatican%20Palace%20Buddhist%20architecture%20interior&image_size=landscape_16_9",
+      "audio": "/static/audio/vatican_palace.mp3"
+    },
+    "九龙灌浴": {
+      "title": "九龙灌浴",
+      "content": "九龙灌浴是灵山的重要景观，展示了释迦牟尼诞生的场景。每天定时进行表演，当九龙喷水时，太子佛像从莲花中徐徐升起，象征着释迦牟尼的诞生。这一景观融合了声、光、电等现代科技，为游客带来震撼的视觉体验。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nine%20Dragons%20Bath%20Buddha%20birth%20scene%20water%20fountain&image_size=landscape_16_9",
+      "audio": "/static/audio/nine_dragons.mp3"
+    },
+    "五印坛城": {
+      "title": "五印坛城",
+      "content": "五印坛城是一座藏式风格的建筑，展示了藏传佛教的文化艺术。坛城内部供奉着藏传佛教的重要佛像，外部装饰有精美的壁画和雕刻。游客可以在这里了解藏传佛教的历史和文化。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tibetan%20style%20Five%20Seals%20Altar%20City%20Buddhist%20temple&image_size=landscape_16_9",
+      "audio": "/static/audio/five_seals.mp3"
+    }
+  },
+  "历史文化": {
+    "佛教文化": {
+      "title": "佛教文化",
+      "content": "灵山景区以佛教文化为主题，展示了中国佛教的历史和文化。景区内的建筑、雕塑、壁画等都体现了佛教文化的精髓。游客可以通过参观景区，了解佛教的基本教义、历史发展和文化内涵。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Buddhist%20culture%20elements%20temple%20artifacts&image_size=landscape_16_9",
+      "audio": "/static/audio/buddhist_culture.mp3"
+    },
+    "建筑特色": {
+      "title": "建筑特色",
+      "content": "灵山景区的建筑融合了中国传统建筑风格与现代设计理念。灵山大佛、梵宫等建筑既体现了传统佛教建筑的特点，又加入了现代建筑技术和设计元素，形成了独特的建筑风格。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Traditional%20Chinese%20Buddhist%20architecture%20modern%20design&image_size=landscape_16_9",
+      "audio": "/static/audio/architecture.mp3"
+    },
+    "历史沿革": {
+      "title": "历史沿革",
+      "content": "灵山景区的历史可以追溯到唐代，当时这里就有佛教寺庙。经过历代的建设和发展，特别是改革开放以来的大规模开发，灵山景区逐渐成为中国著名的佛教文化旅游胜地。",
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ancient%20Buddhist%20temple%20historical%20site&image_size=landscape_16_9",
+      "audio": "/static/audio/history.mp3"
+    }
+  },
+  "常见问题": {
+    "开放时间": {
+      "title": "开放时间",
+      "content": "景区开放时间为8:30-17:30，全年无休。特殊节假日可能会有调整，请关注景区官方公告。"
+    },
+    "门票价格": {
+      "title": "门票价格",
+      "content": "成人票210元，儿童票105元（1.2-1.5米），老人票160元（60-69岁），70岁以上老人免费。持学生证、军官证等有效证件可享受优惠。"
+    },
+    "交通方式": {
+      "title": "交通方式",
+      "content": "可乘坐地铁2号线至梅园开原寺站，换乘公交88路或89路到达。也可自驾前往，景区设有大型停车场。"
+    },
+    "游览路线": {
+      "title": "游览路线",
+      "content": "推荐游览路线：九龙灌浴 → 灵山大佛 → 梵宫 → 五印坛城。全程游览时间约3-4小时。"
+    },
+    "餐饮服务": {
+      "title": "餐饮服务",
+      "content": "景区内设有多家餐厅，提供素食和中式快餐。游客也可以自带食品在指定区域用餐。"
+    }
+  }
+}

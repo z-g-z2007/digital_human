@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵山景区知识库</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #667eea !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+        .kb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 100px;
+        }
+        .kb-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        .kb-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .kb-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .search-container {
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .search-container input {
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 25px;
+            padding: 15px 25px;
+            font-size: 1rem;
+        }
+        .search-container button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: white;
+        }
+        .kb-category {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .kb-category h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .attraction-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .attraction-card h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .attraction-card .attraction-info {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .attraction-card .attraction-highlights {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .attraction-card .attraction-highlights h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .attraction-card .attraction-highlights ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .attraction-card .attraction-highlights li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+        .attraction-card .attraction-highlights li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        .attraction-card .attraction-note {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">🙏 灵山智能导览</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/digital_human">🤖 智能导游</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/knowledge_base">📚 景区知识</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container kb-container">
+        <div class="kb-header">
+            <h2>灵山景区知识库</h2>
+            <p>探索灵山胜境的历史文化与景点魅力</p>
+        </div>
+        
+        <div class="search-container">
+            <div class="input-group">
+                <input type="text" class="form-control" id="search-input" placeholder="搜索景区相关信息...">
+                <button class="btn btn-primary" onclick="searchKnowledge()">搜索</button>
+            </div>
+        </div>
+
+        <div class="kb-category">
+            <h3>核心景点</h3>
+            
+            <div class="attraction-card">
+                <h4>LS-001 灵山大照壁</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>灵山胜境景区入口处，面朝太湖，背靠景区核心区域</p>
+                    <p><strong>建筑参数：</strong>长 39.8 米，高 7 米，采用优质青石雕刻而成</p>
+                    <p><strong>功能：</strong>景区的标志性门户与文化序章，承担迎宾、文化展示的重要作用，以视觉屏障的形式营造仪式感</p>
+                    <p><strong>文化内涵：</strong>正面是赵朴初先生亲笔题写的鎏金 "灵山胜境" 四个大字，笔力遒劲，直接点明景区的佛教文化定位；背面镌刻赵朴初先生诗作《小灵山》，将无锡小灵山与印度灵鹫山相媲美，奠定了整个景区佛教文化的核心基调</p>
+                    <p><strong>详细介绍：</strong>灵山大照壁是游客进入景区后看到的第一道标志性景观，也是整个禅意之旅的开篇序章。这座照壁凭借恢弘的体量与精湛的工艺，被誉为 "华夏第一壁"，整体造型庄重大气，雕刻细节细腻考究，兼具景观性与文化性。北立面的《小灵山》诗刻字迹工整，意境深远，与周边碧波荡漾的太湖山水相互映衬，形成 "湖光山色共一楼" 的壮美景观</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>适合打卡合影，拍摄照壁与太湖同框的美景，定格入园第一帧画面</li>
+                        <li>可以细细解读诗刻与书法，感受赵朴初先生的书法魅力与禅意情怀</li>
+                        <li>搭配入口处如愿火车站小众装置，能拍出独具特色的禅意照片</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，不受景区内部演艺时间影响，任何时段入园都可观赏打卡
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>灵山大照壁是进入景区的首处核心打卡点，太湖与照壁的组合是绝佳拍摄背景，能快速让游客融入景区的禅意氛围
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-002 五明桥</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>灵山大照壁北侧，横跨香水海，是连接景区入口与核心朝圣区域的必经之路</p>
+                    <p><strong>建筑参数：</strong>5 座石拱桥并列排布，间距均匀，桥身通体采用汉白玉雕刻而成</p>
+                    <p><strong>功能：</strong>作为佛教智慧的象征与通行步道，既是实用的交通载体，也是传递佛教文化、营造禅意氛围的重要景观</p>
+                    <p><strong>文化内涵：</strong>五座桥分别对应佛教中的 "五明" 智慧，即声明（语言学）、因明（逻辑学）、内明（哲学）、医方明（医学）、工巧明（工艺学），寓意过桥即开启智慧、走向觉悟</p>
+                    <p><strong>详细介绍：</strong>五明桥桥面与桥栏均饰有精美佛教图案，造型规整大气，质感温润典雅。汉白玉材质细腻洁白，雕刻的莲花、飞天、神兽等图案线条流畅、栩栩如生，石桥倒映在香水海的碧波之中，宛如五条洁白玉带横卧水面，意境悠远</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>漫步过桥，沉浸式感受佛教智慧文化</li>
+                        <li>拍摄石桥与香水海倒影同框的画面，尽显水与建筑的禅意融合</li>
+                        <li>桥面宽阔平坦，适合驻足观赏周边景致</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天免费开放，不受天气与演艺活动影响，是游客必经的景观节点
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>五明桥无门票、免费通行，是感受佛教智慧文化的首个核心节点，串联起入口与核心景区，具有不可替代的游览意义
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-003 佛足坛</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>五明桥北侧、菩提大道起点，处于景区中轴线之上，与后方五智门、灵山大佛遥相呼应</p>
+                    <p><strong>建筑参数：</strong>一对巨型佛足印，左右对称摆放，单只足印长 1.2 米、宽 0.6 米，由整块青铜铸造而成</p>
+                    <p><strong>功能：</strong>祈福朝圣、佛教圣迹展示，是佛教徒朝拜的核心点位，也是游客寄托祈福心愿、感受佛教文化的重要场所</p>
+                    <p><strong>文化内涵：</strong>佛足坛复刻佛祖释迦牟尼真身脚印，足心刻有千辐轮相、宝瓶鱼纹等 32 种吉祥图案，象征 "佛足所至，佛光普照"，代表佛的福德与智慧圆满</p>
+                    <p><strong>详细介绍：</strong>相传佛祖涅槃前特意留下双足印，并嘱托弟子 "佛足所至，即为佛地"，因此这对佛足也被称为 "两足尊"，是佛教文化的重要象征。佛足坛采用古法青铜铸造工艺，纹路清晰逼真，完美还原佛祖足印的吉祥瑞相，庄严肃穆</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>瞻仰佛足，亲手触摸足心吉祥图案祈福</li>
+                        <li>解读 32 种吉祥瑞相的寓意，深入了解佛教文化</li>
+                        <li>与佛足坛合影，定格朝圣瞬间</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，周边设有休息区，方便游客停留瞻仰、祈福</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>佛足坛是佛教朝圣核心节点，位于景区中轴线关键位置，是进入核心景区前的重要朝圣环节，不容错过
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-004 五智门</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>佛足坛北侧、核心景区入口处，矗立在景区中轴线上</p>
+                    <p><strong>建筑参数：</strong>石牌坊高 16.8 米、宽 35 米，为五门六柱造型，通体采用优质汉白玉雕刻</p>
+                    <p><strong>功能：</strong>核心景区门户与佛教智慧象征，划分景区空间的同时，传递佛教修行智慧，营造庄严肃穆的朝圣氛围</p>
+                    <p><strong>文化内涵：</strong>五门象征五方五佛，代表佛教普度众生、全域覆盖的理念；六柱对应佛教 "六度波罗蜜"，即布施、持戒、忍辱、精进、禅定、般若，门柱镌刻对应经文</p>
+                    <p><strong>详细介绍：</strong>五智门的汉白玉雕刻工艺精湛，门柱经文苍劲工整，门楣处的飞天、神兽、莲花等图案栩栩如生，尽显佛教艺术之美。建筑与后方灵山大佛处于同一直线，穿过五智门，便正式从 "凡俗之境" 踏入 "禅意圣地"，仪式感十足</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>穿门祈福，感受佛教建筑的恢弘气势</li>
+                        <li>拍摄牌坊全景，搭配蓝天绿树定格禅意画面</li>
+                        <li>解读门柱经文与图案，领悟佛教六度智慧</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，夜间有灯光点缀，氛围感更浓，全天候可观赏
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>五智门是进入核心区的标志，与灵山大佛同处中轴线，是景区中轴线景观序列的重要组成部分，也是打卡核心景观的必经之地
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-005 菩提大道</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>五智门北侧，直通九龙灌浴广场，贯穿景区中轴线核心路段</p>
+                    <p><strong>建筑参数：</strong>大道长约 250 米、宽约 10 米，路面采用防滑耐磨特殊材料铺设</p>
+                    <p><strong>功能：</strong>朝圣步道与禅意景观，既是通行通道，也是引导游客感悟佛法、净化心境的场所</p>
+                    <p><strong>文化内涵：</strong>以菩提树为载体，象征佛陀在菩提树下悟道成佛的历程，营造清净悠远的禅境，引导游客远离喧嚣、走向内心觉悟</p>
+                    <p><strong>详细介绍：</strong>大道两侧对称种植近百棵从印度引进的正宗菩提树，枝繁叶茂，形成天然禅意林荫拱廊。路面平整舒适，行走其间，菩提叶沙沙作响，宛如佛音萦绕，让人瞬间放松身心，为前往九龙灌浴的朝圣之旅做好心境铺垫</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>漫步林荫拱廊，感受禅意清幽</li>
+                        <li>春季观赏洁白菩提花，定格绝美景致</li>
+                        <li>捡拾菩提叶制作特色书签</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，四季景致各异，春赏花、夏避暑、秋观叶、冬赏绿，适合全时段游览
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>菩提大道直通九龙灌浴广场，是前往核心景观的必经之路，春季菩提花开时景致最佳，是景区内最具禅意的步道
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-006 九龙灌浴</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>菩提大道北端、景区中轴线核心位置</p>
+                    <p><strong>建筑参数：</strong>景观总高 27.2 米，核心鎏金太子佛高 7.2 米、重 12 吨，整体耗铜量达 180 吨</p>
+                    <p><strong>功能：</strong>动态景观展示、佛教诞生故事演绎，兼具观赏、科普与祈福功能</p>
+                    <p><strong>文化内涵：</strong>依据《本行经》中释迦牟尼诞生的传说打造，生动再现 "花开见佛，九龙沐浴" 的祥瑞景象，传递佛教 "诞生即祥瑞" 的核心内涵</p>
+                    <p><strong>详细介绍：</strong>九龙灌浴是大型音乐动态群雕，由莲花铜雕、飞龙、供养人等元素组成，莲花底座由力士雕塑托起，底部为圆形大理石水池。当背景音乐《佛之诞》响起，莲花缓缓绽放，太子佛升起并自转一周，九条飞龙同时喷出数十米高水柱为太子佛沐浴，场景震撼</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>观赏动态喷泉表演，感受 "花开见佛" 的震撼</li>
+                        <li>表演结束后接取龙头 "圣水"，祈福安康</li>
+                        <li>拍摄表演全过程，定格精彩瞬间</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>平日演出 10:00、11:30、13:30、15:00，周末及节假日加场，每场约 15 分钟，建议提前 10 分钟占位
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>九龙灌浴是景区必看核心景点，表演后可领取 "圣水" 祈福，周边配套完善，是游客必打卡的标志性景观
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-007 降魔浮雕</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>九龙灌浴北侧、阿育王柱前方，紧贴景区中轴线</p>
+                    <p><strong>建筑参数：</strong>浮雕长 26 米、高 4.6 米，采用整块优质花岗岩雕刻而成</p>
+                    <p><strong>功能：</strong>佛教故事展示、艺术景观，科普佛陀成道历程，传播佛教文化</p>
+                    <p><strong>文化内涵：</strong>生动再现佛陀在菩提树下战胜魔王波旬的诱惑与威胁，最终觉悟成佛的故事，传递 "坚守本心、终能成道" 的禅理</p>
+                    <p><strong>详细介绍：</strong>浮雕采用高浮雕与浅浮雕结合工艺，雕刻细节极致精湛：中央佛陀神情坚定、庄严无畏，两侧魔王、魔女、魔兵形态逼真，与佛陀形成鲜明对比，人物表情、动作、衣纹、发丝都栩栩如生，是佛教艺术的珍品</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>观赏精湛浮雕艺术，感受佛教雕刻魅力</li>
+                        <li>聆听佛陀降魔成道故事，领悟禅理</li>
+                        <li>寻找浮雕细节，分辨人物身份神态</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，设有防护设施，不受天气影响，方便游客观赏拍照
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>降魔浮雕是佛教文化核心科普点，是了解佛陀 "八相成道" 的关键景观，适合亲子、文化爱好者深度游览
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-008 阿育王柱</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>降魔浮雕北侧、祥符禅寺正前方，矗立在景区中轴线上</p>
+                    <p><strong>建筑参数：</strong>石柱通高 16.9 米、直径 1.8 米，总重 180 吨，由整块优质花岗岩一次性雕刻而成</p>
+                    <p><strong>功能：</strong>佛教文化象征、地标景观，传递佛教和平精神，纪念佛法东传历史</p>
+                    <p><strong>文化内涵：</strong>复刻古印度阿育王石柱造型，四狮柱头象征佛法向世界传播，彰显佛教 "和平、包容、普度" 的核心精神，是中印佛教文化交流的象征</p>
+                    <p><strong>详细介绍：</strong>阿育王柱雕刻工艺精湛，柱身光滑，刻有 "阿育王柱" 大字与梵文经文，历经风雨清晰可辨；柱头四狮形态各异、气势威严，还原了古印度佛教地标精髓。阿育王笃信佛教、弘扬佛法的历史，让这根石柱成为佛法东传的重要文化符号</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>瞻仰石柱，感受威严气势</li>
+                        <li>拍摄四狮柱头细节，了解象征意义</li>
+                        <li>聆听阿育王弘法故事，知晓佛教东传历史</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，周边开阔，方便观赏拍照，不受天气与演艺影响
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>阿育王柱是景区标志性石质地标，构成中轴线核心景观序列，是佛教文化传播的重要载体
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-009 百子戏弥勒</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>阿育王柱与祥符禅寺之间，中轴线旁侧</p>
+                    <p><strong>建筑参数：</strong>高 3 米、宽 7.8 米、重 9 吨的青铜群雕</p>
+                    <p><strong>功能：</strong>祈福景观、民俗文化展示，传递欢喜包容理念，满足游客祈福需求，兼具亲子互动功能</p>
+                    <p><strong>文化内涵：</strong>弥勒佛象征欢喜、包容、慈悲，百子环绕寓意多子多福、家庭和睦、子孙满堂，融合佛教文化与民间祈福愿望</p>
+                    <p><strong>详细介绍：</strong>弥勒佛呈卧姿，袒胸露腹、笑容满面，身上塑有百名形态各异、嬉戏打闹的孩童。群雕采用优质青铜铸造，防腐处理后色泽温润，造型生动：弥勒佛笑容憨厚，尽显 "大肚能容天下难容之事" 的气度；百名孩童姿态各异、充满童趣，民间艺术气息浓郁，深受亲子家庭喜爱</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>触摸弥勒肚皮，寓意祈福纳福</li>
+                        <li>寻找孩童不同姿态，感受民间艺术魅力</li>
+                        <li>亲子拍照，祈求家庭和睦</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，无遮挡、易拍摄，周边可休息停留
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>百子戏弥勒是民俗祈福热门点位，亲子互动绝佳去处，兼具佛教文化与民俗风情，亲和力极强
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-010 祥符禅寺</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>灵山胜境中轴核心、灵山大佛基座之下，四周绿树环绕、环境清幽</p>
+                    <p><strong>建筑参数：</strong>占地约 30 亩，为仿唐重檐歇山式建筑，布局完整，包含弥勒殿、大雄宝殿、钟楼、鼓楼，存有六角井、八角井、白莲池、千年古银杏等遗迹，钟楼悬 12.8 吨 "祥符禅钟"</p>
+                    <p><strong>功能：</strong>宗教活动、千年古刹瞻仰，是江南禅宗文化的重要载体，兼具礼佛、历史科普、人文观赏功能</p>
+                    <p><strong>文化内涵：</strong>始建于唐贞观年间，由玄奘弟子窥基大师开坛讲经，北宋定名 "祥符禅寺"，历经千年香火不绝，是江南重要禅宗祖庭</p>
+                    <p><strong>详细介绍：</strong>禅寺建筑庄严恢弘，红墙黛瓦、飞檐翘角，唐代风格浓郁；大雄宝殿佛像庄严，香火鼎盛；祥符禅钟钟声浑厚，响彻山谷；六角井为唐代名泉，经陆羽品鉴；千年古银杏超千年树龄，秋季金黄满院，意境绝美</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>礼佛祈福，寄托心愿</li>
+                        <li>聆听禅钟，感受禅意悠远</li>
+                        <li>观赏唐代古建与历史遗迹，秋季赏千年银杏</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，宗教活动正常开展，钟楼定时鸣钟，寺内需保持安静
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>祥符禅寺是景区历史文化根基，江南千年禅宗祖庭，承载深厚佛教与历史底蕴，是了解灵山历史的核心场所
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-011 灵山大佛</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>祥符禅寺北侧、秦履峰南侧，矗立在景区最高处</p>
+                    <p><strong>建筑参数：</strong>佛像高 88 米（主体 79 米 + 莲花瓣 9 米），含台基总高 101.5 米，耗铜 725 吨，由 2000 块铸铜面板拼接而成</p>
+                    <p><strong>功能：</strong>景区核心地标、朝圣祈福、登高观景，是灵山胜境的精神象征与佛教文化核心载体</p>
+                    <p><strong>文化内涵：</strong>代表祈福、平安、圆满。作为景区至高地标，大佛气势恢宏，是佛教文化的具象化体现，也是游客朝圣祈福的终极目的地</p>
+                    <p><strong>详细介绍：</strong>灵山大佛的建造工艺精湛，铸铜面板拼接严密，历经风雨依旧完好，佛像造型庄严慈悲，视觉冲击力极强。游客可登佛脚平台 "抱佛脚" 祈福，登高俯瞰太湖与灵山全景，将山水与建筑尽收眼底</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>登佛脚平台 "抱佛脚" 祈福</li>
+                        <li>俯瞰太湖与灵山全景</li>
+                        <li>感受大佛的庄严气势</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随景区同步开放，登佛脚平台有固定时段，是景区必游核心景观
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>灵山大佛是灵山胜境的标志性核心景观，是游客必打卡的顶级地标，承载着景区的核心文化价值
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-012 佛教文化博览馆</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>灵山大佛座基内，共三层，与佛脚平台入口相邻</p>
+                    <p><strong>建筑参数：</strong>总建筑面积 10000㎡，三层框架结构，层高超 4 米，空间开阔</p>
+                    <p><strong>功能：</strong>佛教文化展示、科普教育，免费开放，是景区文化科普核心阵地</p>
+                    <p><strong>文化内涵：</strong>系统展示佛教历史、文化与艺术，三层万佛殿 9999 尊小佛像与室外大佛形成 "万佛朝宗" 格局，彰显佛教庄严恢弘</p>
+                    <p><strong>详细介绍：</strong>一层展五方五佛与四大名山文化，二层讲世界佛教发展史，三层为万佛殿；配备智能导览、沉浸式投影、文物展柜等现代化设施。一层陈列佛像复刻品、法器、名山沙盘，直观展示四大名山文化；二层以时间轴梳理佛教传播史，设 "佛法东传" 互动区；三层万佛殿鎏金装饰，小佛像按 1:100 复刻，金碧辉煌，设祈福台供游客祈愿</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>体验智能导览，了解佛教历史</li>
+                        <li>参与互动问答，趣味科普</li>
+                        <li>万佛殿打卡祈福</li>
+                        <li>观赏佛教文物复刻品</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>8:00-17:00，冬季 16:30 闭馆；免费讲解 9:30、11:00、14:30、16:00；沉浸式投影每 30 分钟一场</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>博览馆免费参观，禁止触摸展品、使用闪光灯，万佛殿可免费领祈福卡许愿</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-013 灵山梵宫</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>景区西侧、香水海之畔，与五印坛城隔湖相望，背靠秦履峰</p>
+                    <p><strong>建筑参数：</strong>建筑面积 72000㎡，最高处 66.5 米，呈 "莲花环抱" 之势，有五座莲花圣塔；主体钢混结构，融合石材雕刻与玻璃幕墙</p>
+                    <p><strong>功能：</strong>佛教艺术殿堂、国际佛事活动举办地，展示佛教艺术瑰宝，承办世界佛教论坛，提供艺术观赏与演艺体验</p>
+                    <p><strong>文化内涵：</strong>融合传统佛教建筑、敦煌艺术与现代设计，以 "莲花藏世界" 为核心，五座圣塔象征五方五佛，是第二、四届世界佛教论坛永久会址</p>
+                    <p><strong>详细介绍：</strong>灵山梵宫被誉为 "东方卢浮宫"，外立面佛教雕刻精美，莲花圣塔鎏金耀眼；内部 12 幅巨型 "世界佛教传法图" 油画耗时数年完成；28 米星空穹顶模拟星辰流转；核心琉璃巨制《华藏世界》为世界最大琉璃作品，非遗工艺荟萃，堪称艺术殿堂</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>观赏非遗艺术瑰宝</li>
+                        <li>仰望星空穹顶，体验佛国意境</li>
+                        <li>观看《灵山吉祥颂》演出</li>
+                        <li>拍摄圣塔与香水海同框美景</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>9:00-17:00，冬季 16:30 闭馆；《灵山吉祥颂》10:35、11:30、14:00、16:00 演出，凭门票免费入场，节假日加场</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>梵宫为世界佛教论坛举办地，部分区域需遵工作人员指引，禁止使用闪光灯拍照</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-014 五印坛城</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>香水海中央圆岛、灵山梵宫南侧，通过栈道与梵宫相连，四面环水</p>
+                    <p><strong>建筑参数：</strong>五层重檐楼宇，高约 30 米，占地 5000㎡，藏式碉楼风格，白墙红边金顶，墙体花岗岩砌筑，屋顶鎏金铜瓦</p>
+                    <p><strong>功能：</strong>藏传佛教文化展示中心、禅意祈福场所，展示藏传佛教历史、艺术与文化，提供祈福体验</p>
+                    <p><strong>文化内涵：</strong>"五印" 代表五方五佛五种手印，坛城为藏传佛教曼陀罗道场，象征宇宙圆满，体现汉藏佛教文化交融</p>
+                    <p><strong>详细介绍：</strong>五印坛城原型参考布达拉宫，山门雕刻藏文经文与吉祥八宝；内部唐卡用天然矿物颜料绘制，佛像由尼泊尔工匠手工雕刻；108 个纯铜转经筒环绕主殿，游客可顺时针转动祈福；设藏传佛教文化展厅，展示唐卡、法器、藏香等文物</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>体验藏传佛教文化，参观藏式建筑与唐卡</li>
+                        <li>转动转经筒祈福</li>
+                        <li>登顶层观景台，俯瞰全景</li>
+                        <li>体验藏香制作</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>9:00-17:00，冬季 16:30 闭馆；转经筒全天开放，藏香制作需预约，10:00、14:00 场次，费用自理</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>五印坛城有 "小布达拉宫" 之称，与梵宫、曼飞龙塔构成三大语系建筑群落，雨天栈道湿滑需注意安全</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-015 曼飞龙塔</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>五印坛城北侧、香水海北岸绿地，与五印坛城隔岸相望，背靠灵山梵宫</p>
+                    <p><strong>建筑参数：</strong>主塔高 16.9 米，底部直径 10 米圆形须弥座，由 1 座主塔 + 8 座 8 米小塔组成九塔组合；塔身白色花岗岩雕刻，饰佛教浮雕纹饰，塔刹鎏金铜质</p>
+                    <p><strong>功能：</strong>南传佛教建筑展示、景观打卡地标，丰富景区佛教文化内涵，供游客观赏拍照</p>
+                    <p><strong>文化内涵：</strong>复刻云南西双版纳曼飞龙白塔，是南传佛教标志性建筑；九塔象征南传佛教九种智慧、佛陀九种功德，实现汉传、藏传、南传三大语系建筑齐聚灵山，彰显佛教包容性</p>
+                    <p><strong>详细介绍：</strong>曼飞龙塔呈 "众星拱月" 格局，塔身雕刻释迦牟尼成道图、阿罗汉像、莲花纹等南传佛教图案，线条流畅；须弥座刻傣文经文，白色塔身与鎏金塔刹相映，异域风情浓郁，与周边山水、建筑完美融合</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>打卡南传佛教建筑，感受异域美学</li>
+                        <li>对比三大语系建筑差异</li>
+                        <li>拍摄九塔全景</li>
+                        <li>解读塔身雕刻与经文</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>全天开放，周边设步道与座椅，雨天塔身光滑需防滑</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>曼飞龙塔是景区异域地标，夜间有灯光亮化，夜景绝美，适合文化与摄影爱好者</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>LS-016 无尽意斋</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>祥符禅寺西北侧、灵山大佛左下方山林间，毗邻禅意休息区，环境清幽、闹中取静</p>
+                    <p><strong>建筑参数：</strong>场馆占地 600㎡，为北京四合院风格，坐北朝南，由正房、东西厢房、倒座房围成天井；青砖灰瓦、木质梁柱、雕花门窗，复刻赵朴初先生北京故居，院内绿植、石桌石凳点缀，建筑面积 400㎡</p>
+                    <p><strong>功能：</strong>名人纪念馆、佛教文化展示、人文休憩场所，纪念赵朴初先生，展示其与灵山的渊源及佛教文化贡献，提供静心休憩空间</p>
+                    <p><strong>文化内涵：</strong>"无尽意" 取自《无尽意菩萨经》，象征赵朴初先生传承佛教文化、投身慈善的初心，是景区人文底蕴的核心载体</p>
+                    <p><strong>详细介绍：</strong>无尽意斋完全复刻故居原貌，正房设生平事迹厅、灵山渊源厅、书法作品厅，展示先生生平、与灵山往来书信、书法真迹；东西厢房设临时展厅与禅意茶室，提供免费禅茶品鉴；天井绿植雅致，充满中式庭院禅意</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>参观纪念馆，了解赵朴初先生贡献</li>
+                        <li>欣赏书法作品，感受艺术魅力</li>
+                        <li>天井静坐休憩，远离喧嚣</li>
+                        <li>免费品禅茶，体验禅茶一味</li>
+                        <li>观看临时展览</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>9:00-17:00，冬季 16:30 闭馆；禅茶全天免费，临时展览定期更新</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>无尽意斋免费参观，位于山林间，可乘观光车前往；书法真迹禁止闪光灯拍照，馆内需保持安静</li>
+                </div>
+            </div>
+        </div>
+
+        <div class="kb-category">
+            <h3>拈花湾禅意小镇</h3>
+            
+            <div class="attraction-card">
+                <h4>NH-001 拈花广场</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>拈花湾禅意小镇入口核心区域，是小镇的门户与集散中心，北接景区入口，南连香月花街，东靠拈花塔，西临梵天花海</p>
+                    <p><strong>建筑参数：</strong>占地约 8000㎡，广场中央矗立着高 12 米的 "拈花微笑" 主题雕塑，采用青铜铸造，表面鎏金处理</p>
+                    <p><strong>核心功能：</strong>小镇门户、集散休憩、文化展示，核心用于游客集散、打卡留念，展示拈花湾 "禅意、雅致" 的核心调性</p>
+                    <p><strong>文化内涵：</strong>以 "拈花微笑" 为核心文化符号，源自佛教 "迦叶拈花、佛陀微笑" 的典故，象征 "顿悟成佛" 的禅理</p>
+                    <p><strong>详细介绍：</strong>拈花广场是进入拈花湾禅意小镇的第一站，也是小镇的灵魂节点，整体设计融合中式禅意与日式简约风格，低调而不失雅致。广场中央的 "拈花微笑" 雕塑是核心景观，雕塑展现佛陀手持莲花、面带温和微笑的模样，身姿挺拔，鎏金表面在阳光下熠熠生辉，细节雕刻精湛，佛陀的衣纹、神态都栩栩如生，传递出宁静祥和的禅意。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>与 "拈花微笑" 雕塑打卡合影，定格禅意瞬间</li>
+                        <li>观赏广场水景与绿植景观，感受禅意氛围</li>
+                        <li>参与广场举办的禅意开园仪式，开启小镇游览之旅</li>
+                        <li>在周边配套设施补给休息，规划游览路线</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随拈花湾小镇开放时间同步运营，9:00-21:30，冬季闭园时间提前至 20:30；广场内演艺活动每日 9:30 举办开园仪式，节假日加演 14:30 场，每场时长约 15 分钟</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>小镇入口核心点位，免费开放，无门票限制；雕塑周边设有防护围栏，禁止攀爬、触摸；广场内禁止大声喧哗，需保持禅意氛围</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>NH-002 梵天花海</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>拈花湾小镇西侧，拈花广场西南方向，毗邻鹿鸣谷，占地面积广阔</p>
+                    <p><strong>建筑参数：</strong>总占地约 30000㎡，分为多个花卉区域，种植格桑花、波斯菊、硫华菊、百日草等多种观赏性花卉</p>
+                    <p><strong>核心功能：</strong>自然景观观赏、休闲漫步、拍照打卡，核心用于展示自然之美与禅意的融合</p>
+                    <p><strong>文化内涵：</strong>以 "花伴禅心" 为核心内涵，寓意 "一花一世界，一叶一菩提"，将自然花卉的柔美与禅意的宁静相结合</p>
+                    <p><strong>详细介绍：</strong>梵天花海是拈花湾禅意小镇的 "自然名片"，整体规划错落有致，根据季节变化种植不同花卉，实现 "四季有花、四季有景"。春季格桑花、波斯菊竞相绽放，粉色、白色、紫色的花朵铺满大地，宛如童话世界；夏季硫华菊、百日草盛开，色彩艳丽，生机盎然；秋季波斯菊再次绽放，搭配金黄的芦苇，尽显秋日诗意。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>四季观赏不同花卉，春季拍格桑花、夏季拍硫华菊，定格绝美花海瞬间</li>
+                        <li>漫步木质步道，感受花海与绿植的清新气息</li>
+                        <li>在景观凉亭静坐休憩，俯瞰花海全景</li>
+                        <li>拍摄花海与远处禅意建筑的同框美景，氛围感拉满</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随拈花湾小镇开放时间同步运营，9:00-21:30，冬季闭园时间提前至 20:30；花海内步道全天开放，无时间限制</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>免费开放，禁止采摘花卉、踩踏草坪；步道为防腐木质结构，雨天可能湿滑，游览时需注意安全；夏季花海内蚊虫较多，建议做好防蚊措施</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>NH-003 香月花街</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>拈花湾小镇核心区域，北接拈花广场，南连五灯湖，贯穿小镇南北中轴线</p>
+                    <p><strong>建筑参数：</strong>街道总长约 800 米，宽 8 米，地面采用青石板铺设，两侧建筑为中式禅意风格，多为两层砖木结构</p>
+                    <p><strong>核心功能：</strong>禅意商业、文化体验、休闲消费，核心用于展示禅意文创、特色美食、非遗手作</p>
+                    <p><strong>文化内涵：</strong>以 "禅意生活、慢享时光" 为核心内涵，将商业与禅意文化深度融合，拒绝过度商业化</p>
+                    <p><strong>详细介绍：</strong>香月花街是拈花湾禅意小镇的 "灵魂街巷"，整体建筑风格融合中式禅意与日式町屋特色，白墙黛瓦与木质门窗相映成趣，飞檐翘角上悬挂着中式灯笼，夜间点亮后氛围感十足。街道地面的青石板经过岁月打磨，光滑温润，两侧种植着翠竹、海棠等绿植，搭配小型水景与禅意雕塑，一步一景，处处彰显禅意。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>逛禅意商铺，选购佛珠、香薰等文创产品</li>
+                        <li>体验剪纸、陶艺等非遗手作，亲手制作专属禅意纪念品</li>
+                        <li>品尝素面、禅茶等特色美食，感受禅意饮食文化</li>
+                        <li>夜间打卡灯笼街巷，拍摄氛围感禅意夜景</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随拈花湾小镇开放时间同步运营，9:00-21:30，冬季闭园时间提前至 20:30；商铺营业时间为 9:30-21:00，部分餐饮商铺会延长至 21:30</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>免费开放，商铺消费自愿；街道内禁止大声喧哗、追逐打闹，需保持禅意氛围；夜间灯笼点亮后客流较大，建议错峰游览</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>NH-004 拈花堂</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>香月花街中段东侧，毗邻香月花街核心景观区，隐藏在绿植之中，环境清幽</p>
+                    <p><strong>建筑参数：</strong>占地约 1200㎡，为中式禅堂建筑，单层砖木结构，白墙黛瓦、朱红门窗，屋顶为歇山顶设计</p>
+                    <p><strong>核心功能：</strong>禅意体验、静心休憩、文化传播，核心用于为游客提供禅坐、抄经、禅茶品鉴等禅意体验服务</p>
+                    <p><strong>文化内涵：</strong>源自佛教 "拈花悟禅" 的典故，以 "静心、修身、悟道" 为核心内涵，传递 "心无杂念、回归本真" 的禅理</p>
+                    <p><strong>详细介绍：</strong>拈花堂是拈花湾禅意小镇的 "静心之地"，整体建筑低调内敛，隐藏在翠竹、松柏之中，白墙黛瓦与周边绿植相映成趣，营造出 "闹中取静" 的禅意氛围。堂内装修简洁大气，没有多余的装饰，墙面悬挂着禅意诗句与佛教经文，地面铺设木质地板，干净整洁。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>在禅坐区静坐冥想，聆听禅乐，缓解身心压力</li>
+                        <li>亲手抄写经文，感悟禅理，留下专属禅意纪念</li>
+                        <li>免费品鉴禅茶，学习禅茶礼仪，体验禅茶一味的意境</li>
+                        <li>参与禅意讲座，深入了解禅意文化</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>9:30-19:00 开放，冬季闭馆时间提前至 18:00；禅坐、抄经、禅茶品鉴均免费提供，抄经手稿可自愿带走</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>免费开放，进入堂内需保持安静，手机需调至静音模式；禁止携带零食、饮料进入；抄经时需爱护经文手稿与书写工具，避免损坏</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>NH-005 五灯湖</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>拈花湾小镇南侧，香月花街南端，毗邻妙音台，是小镇内最大的水景景观区</p>
+                    <p><strong>建筑参数：</strong>湖面面积约 5000㎡，湖水清澈见底，湖底铺设鹅卵石，湖面设有木质栈道、景观桥、湖心亭等设施</p>
+                    <p><strong>核心功能：</strong>水景观赏、夜间演艺、休闲休憩，核心用于展示水景禅意景观，举办夜间灯光秀、禅意表演等活动</p>
+                    <p><strong>文化内涵：</strong>以 "灯映禅心、湖光禅意" 为核心内涵，五灯象征 "五智"，呼应灵山胜境的五智文化，湖水象征 "清净本心"</p>
+                    <p><strong>详细介绍：</strong>五灯湖是拈花湾禅意小镇的 "水景核心"，湖面开阔，湖水清澈，湖底的鹅卵石清晰可见，岸边种植着垂柳、翠竹、荷花等绿植，夏季荷花盛开时，荷叶亭亭玉立，荷花娇艳欲滴，尽显江南水乡的柔美与禅意。湖面的木质栈道蜿蜒曲折，连接着岸边与湖心亭，栈道两侧设有防护栏，方便游客漫步赏景。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>白天漫步木质栈道，观赏湖景与绿植，拍摄荷花美景，夏季</li>
+                        <li>在湖心亭静坐休憩，感受湖光禅意</li>
+                        <li>夜间观看《禅行》灯光秀，体验如梦如幻的夜景</li>
+                        <li>拍摄灯光倒映湖面的绝美瞬间，氛围感十足</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随拈花湾小镇开放时间同步运营，9:00-21:30，冬季闭园时间提前至 20:30；白天无演艺活动，夜间《禅行》灯光秀每日 19:00、20:00 各一场，每场时长约 30 分钟</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>免费开放，禁止在湖中游泳、垂钓、投喂鱼类；夜间灯光秀客流较大，建议提前 30 分钟到场占位；湖面栈道为木质结构，雨天湿滑，需注意安全</li>
+                </div>
+            </div>
+
+            <div class="attraction-card">
+                <h4>NH-006 鹿鸣谷</h4>
+                <div class="attraction-info">
+                    <p><strong>位置：</strong>拈花湾小镇西侧，梵天花海北侧，地处山林之间，是小镇内最静谧的自然景观区</p>
+                    <p><strong>建筑参数：</strong>占地约 20000㎡，核心为山林景观，种植着香樟、松柏、翠竹等多种绿植，植被覆盖率达 90% 以上</p>
+                    <p><strong>核心功能：</strong>生态观光、休闲漫步、森林氧吧，核心用于为游客提供亲近自然、放松身心的场所</p>
+                    <p><strong>文化内涵：</strong>以 "鹿鸣呦呦" 为核心内涵，源自《诗经·小雅·鹿鸣》，寓意 "人与自然和谐共生"，传递 "回归自然、返璞归真" 的生活理念</p>
+                    <p><strong>详细介绍：</strong>鹿鸣谷是拈花湾禅意小镇的 "自然氧吧"，整体环境清幽静谧，远离小镇的喧嚣，是游客放松身心、亲近自然的理想场所。谷内山林茂密，植被种类丰富，空气中负氧离子含量高，漫步其中，仿佛置身于天然氧吧。木质步道蜿蜒曲折，贯穿整个山谷，步道两侧设有休息长椅，方便游客驻足休息、欣赏山林美景。</p>
+                </div>
+                <div class="attraction-highlights">
+                    <h5>游玩亮点</h5>
+                    <ul>
+                        <li>漫步木质步道，感受森林氧吧的清新空气</li>
+                        <li>在休息长椅上静坐，聆听鸟鸣虫叫，享受自然的宁静</li>
+                        <li>登上观景平台，俯瞰山谷全景，欣赏山林美景</li>
+                        <li>在谷内寻找野生鸟类，体验自然观察的乐趣</li>
+                    </ul>
+                </div>
+                <div class="attraction-note">
+                    <strong>开放信息：</strong>随拈花湾小镇开放时间同步运营，9:00-21:30，冬季闭园时间提前至 20:30；步道全天开放，无时间限制；夜间无专门亮化，建议白天游览</li>
+                </div>
+                <div class="attraction-note">
+                    <strong>备注：</strong>免费开放，禁止采摘植物、捕捉野生动物；步道为防腐木质结构，雨天可能湿滑，游览时需注意安全；谷内蚊虫较多，建议做好防蚊措施</li>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function searchKnowledge() {
+            const query = document.getElementById('search-input').value.trim();
+            
+            if (query) {
+                fetch('/api/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query: query })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // 显示搜索结果
+                    alert('搜索结果：' + JSON.stringify(data.results, null, 2));
+                });
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

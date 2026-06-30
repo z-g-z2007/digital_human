@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI数字人</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.25rem 0.5rem;
+            min-height: 56px;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #667eea !important;
+            font-size: 1rem;
+            padding: 0.25rem 0;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+            padding-top: 60px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding-top: 50px;
+            }
+        }
+        .digital-human-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            min-height: 90vh;
+            padding: 10px;
+        }
+        .digital-human-video-container {
+            width: 100%;
+            max-width: 500px;
+            height: 80vh;
+            max-height: 700px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            background: #000;
+        }
+        @media (max-width: 768px) {
+            .digital-human-video-container {
+                width: 100%;
+                height: 90vh;
+                max-height: none;
+                border-radius: 10px;
+            }
+        }
+        .digital-human-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        .digital-human-video.active {
+            display: block;
+        }
+        .chat-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+        @media (max-width: 768px) {
+            .chat-overlay {
+                width: 95%;
+                padding: 12px;
+                bottom: 10px;
+                background: rgba(255, 255, 255, 0.2);
+            }
+        }
+        .chat-messages {
+            height: 180px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        @media (max-width: 768px) {
+            .chat-messages {
+                height: 140px;
+                padding: 8px;
+                background: rgba(255,255,255,0.15);
+            }
+        }
+        .message {
+            margin-bottom: 12px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+            max-width: 80%;
+            animation: slide-in 0.3s ease;
+        }
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .user-message {
+            background: rgba(102, 126, 234, 0.8);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        .ai-message {
+            background: rgba(255, 255, 255, 0.7);
+            color: #333;
+            align-self: flex-start;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .message-time {
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+            position: absolute;
+            bottom: -15px;
+            right: 12px;
+        }
+        .ai-message .message-time {
+            color: #999;
+        }
+        .input-group {
+            margin-top: 15px;
+        }
+        .form-control {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: rgba(255, 255, 255, 0.4);
+        }
+        .btn-primary {
+            background: rgba(102, 126, 234, 0.8);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            background: rgba(102, 126, 234, 0.9);
+        }
+        .btn-voice {
+            background: rgba(247, 183, 51, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-voice:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(247, 183, 51, 0.4);
+            background: rgba(247, 183, 51, 0.9);
+        }
+        .btn-voice.recording {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            animation: pulse-voice 1.5s infinite;
+        }
+        @keyframes pulse-voice {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(220, 53, 69, 0); }
+        }
+        .voice-level-container {
+            position: relative;
+            margin-top: 10px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .voice-level {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+        }
+        .voice-bar {
+            width: 6px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: height 0.1s ease;
+        }
+        .quick-questions {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .quick-question-btn {
+            margin: 4px;
+            padding: 6px 12px;
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            background: rgba(255,255,255,0.4);
+            color: #667eea;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        .quick-question-btn:hover {
+            background: rgba(102, 126, 234, 0.7);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+        .buddhist-decoration {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .decoration-1 { top: 20px; left: 30px; animation-delay: 0s; }
+        .decoration-2 { top: 50px; right: 40px; animation-delay: 2s; }
+        .decoration-3 { bottom: 30px; left: 50px; animation-delay: 4s; }
+        .decoration-4 { bottom: 50px; right: 60px; animation-delay: 1s; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top p-0">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="/">🙏 灵山智能导览</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/digital_human">🤖 智能导游</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/digital_human_video">🎬 数字人</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/knowledge_base">📚 景区知识</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="digital-human-section">
+            <div class="buddhist-decoration decoration-1">🙏</div>
+            <div class="buddhist-decoration decoration-2">☸️</div>
+            <div class="buddhist-decoration decoration-3">🪷</div>
+            <div class="buddhist-decoration decoration-4">✨</div>
+            
+            <div class="chat-overlay">
+                <div class="quick-questions">
+                    <button class="quick-question-btn" onclick="askQuestion('灵山大佛有多高？')">🙏 灵山大佛有多高？</button>
+                    <button class="quick-question-btn" onclick="askQuestion('梵宫开放时间')">🏛️ 梵宫开放时间</button>
+                    <button class="quick-question-btn" onclick="askQuestion('推荐游览路线')">🗺️ 推荐游览路线</button>
+                    <button class="quick-question-btn" onclick="askQuestion('门票价格')">💰 门票价格</button>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <strong>小铭</strong>: 您好！欢迎来到灵山景区，我是您的智能导游。灵山胜境，佛光普照，有什么可以帮助您的吗？
+                        <div class="message-time">现在</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" class="form-control" id="user-input" placeholder="请输入您的问题...">
+                    <button class="btn btn-primary" onclick="sendMessage()">发送</button>
+                    <button class="btn btn-voice" id="voice-btn" onclick="startVoice()">🎤 语音</button>
+                </div>
+                <div class="voice-level-container" id="voice-level-container" style="display: none;">
+                    <div class="voice-level" id="voice-level">
+                        <div class="voice-bar" style="height: 8px;"></div>
+                        <div class="voice-bar" style="height: 15px;"></div>
+                        <div class="voice-bar" style="height: 22px;"></div>
+                        <div class="voice-bar" style="height: 15px;"></div>
+                        <div class="voice-bar" style="height: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="digital-human-video-container">
+                <video id="hello-video" class="digital-human-video" muted playsinline>
+                    <source src="/static/videos/hello.mp4" type="video/mp4">
+                </video>
+                <video id="stand-video" class="digital-human-video" loop muted playsinline>
+                    <source src="/static/videos/stand.mp4" type="video/mp4">
+                </video>
+                <video id="say-video" class="digital-human-video" loop muted playsinline>
+                    <source src="/static/videos/say.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isRecording = false;
+        
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage('user', message);
+                input.value = '';
+                
+                // 添加正在思考中的提示
+                const thinkingId = addThinkingMessage();
+                
+                fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        type: 'text'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // 移除思考中提示
+                    removeThinkingMessage(thinkingId);
+                    addMessage('ai', data.response);
+                    // 播放say视频并朗读回答
+                    speakResponse(data.response);
+                });
+            }
+        }
+        
+        function askQuestion(question) {
+            addMessage('user', question);
+            
+            // 添加正在思考中的提示
+            const thinkingId = addThinkingMessage();
+            
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: question,
+                    type: 'text'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 移除思考中提示
+                removeThinkingMessage(thinkingId);
+                addMessage('ai', data.response);
+                // 播放say视频并朗读回答
+                speakResponse(data.response);
+            });
+        }
+        
+        function addMessage(type, content) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            
+            let sender = type === 'user' ? '您' : '小铭';
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ':' + 
+                         now.getMinutes().toString().padStart(2, '0');
+            
+            messageDiv.innerHTML = `
+                <strong>${sender}</strong>: ${content}
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addThinkingMessage() {
+            const chatMessages = document.getElementById('chat-messages');
+            const thinkingDiv = document.createElement('div');
+            const thinkingId = 'thinking-' + Date.now();
+            thinkingDiv.id = thinkingId;
+            thinkingDiv.className = 'message ai-message';
+            
+            thinkingDiv.innerHTML = `
+                <strong>小铭</strong>: <span class="thinking">小铭正在思考...</span>
+                <div class="message-time">现在</div>
+            `;
+            
+            chatMessages.appendChild(thinkingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // 添加加载动画
+            const thinkingSpan = thinkingDiv.querySelector('.thinking');
+            let dots = '';
+            const interval = setInterval(() => {
+                dots = dots.length >= 3 ? '' : dots + '.';
+                thinkingSpan.textContent = '小灵正在思考' + dots;
+            }, 500);
+            
+            // 存储定时器ID以便后续清除
+            thinkingDiv.dataset.intervalId = interval;
+            
+            return thinkingId;
+        }
+        
+        function removeThinkingMessage(thinkingId) {
+            const thinkingDiv = document.getElementById(thinkingId);
+            if (thinkingDiv) {
+                // 清除定时器
+                const intervalId = thinkingDiv.dataset.intervalId;
+                if (intervalId) {
+                    clearInterval(intervalId);
+                }
+                // 移除思考中提示
+                thinkingDiv.remove();
+            }
+        }
+        
+        function startVoice() {
+            const voiceBtn = document.getElementById('voice-btn');
+            const voiceLevelContainer = document.getElementById('voice-level-container');
+            
+            if (!isRecording) {
+                isRecording = true;
+                voiceBtn.classList.add('recording');
+                voiceBtn.innerHTML = '⏹️ 停止';
+                voiceLevelContainer.style.display = 'flex';
+                
+                // 模拟语音音量显示
+                startVoiceLevelAnimation();
+                
+                // 检查浏览器是否支持Web Speech API
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    const recognition = new SpeechRecognition();
+                    recognition.lang = 'zh-CN';
+                    recognition.interimResults = false;
+                    
+                    recognition.onresult = function(event) {
+                        const voiceResult = event.results[0][0].transcript;
+                        processVoiceInput(voiceResult);
+                    };
+                    
+                    recognition.onerror = function(event) {
+                        console.error('语音识别错误:', event.error);
+                        stopVoice();
+                        addMessage('ai', '抱歉，语音识别失败，请重试。');
+                    };
+                    
+                    recognition.onend = function() {
+                        if (isRecording) {
+                            stopVoice();
+                        }
+                    };
+                    
+                    recognition.start();
+                } else {
+                    // 不支持Web Speech API时使用模拟
+                    setTimeout(() => {
+                        stopVoice();
+                        const voiceResult = "灵山大佛的历史是什么？";
+                        processVoiceInput(voiceResult);
+                    }, 3000);
+                }
+            } else {
+                stopVoice();
+            }
+        }
+        
+        function processVoiceInput(voiceResult) {
+            addMessage('user', voiceResult);
+            
+            // 添加正在思考中的提示
+            const thinkingId = addThinkingMessage();
+            
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: voiceResult,
+                    type: 'voice'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 移除思考中提示
+                removeThinkingMessage(thinkingId);
+                addMessage('ai', data.response);
+                triggerDigitalHumanAction(data.response, true);
+                // 朗读回答
+                speakResponse(data.response);
+            });
+        }
+        
+        function stopVoice() {
+            const voiceBtn = document.getElementById('voice-btn');
+            const voiceLevelContainer = document.getElementById('voice-level-container');
+            isRecording = false;
+            voiceBtn.classList.remove('recording');
+            voiceBtn.innerHTML = '🎤 语音';
+            voiceLevelContainer.style.display = 'none';
+            stopVoiceLevelAnimation();
+        }
+        
+        let voiceLevelInterval;
+        function startVoiceLevelAnimation() {
+            const voiceBars = document.querySelectorAll('.voice-bar');
+            voiceLevelInterval = setInterval(() => {
+                voiceBars.forEach(bar => {
+                    const height = Math.random() * 20 + 5;
+                    bar.style.height = height + 'px';
+                });
+            }, 100);
+        }
+        
+        function stopVoiceLevelAnimation() {
+            if (voiceLevelInterval) {
+                clearInterval(voiceLevelInterval);
+                voiceLevelInterval = null;
+            }
+            const voiceBars = document.querySelectorAll('.voice-bar');
+            voiceBars.forEach(bar => {
+                bar.style.height = '8px';
+            });
+        }
+        
+        function speakResponse(text) {
+            if ('speechSynthesis' in window) {
+                playSayVideo();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                utterance.onend = function() {
+                    playStandVideo();
+                };
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // 数字人视频控制
+        const helloVideo = document.getElementById('hello-video');
+        const standVideo = document.getElementById('stand-video');
+        const sayVideo = document.getElementById('say-video');
+        let currentVideo = null;
+        
+        function playHelloVideo() {
+            console.log('开始播放Hello视频');
+            stopAllVideos();
+            helloVideo.classList.add('active');
+            helloVideo.currentTime = 0;
+            
+            // 先移除之前的事件监听器
+            helloVideo.removeEventListener('ended', onHelloVideoEnded);
+            
+            // 添加新的事件监听器
+            helloVideo.addEventListener('ended', onHelloVideoEnded);
+            
+            helloVideo.play().then(() => {
+                console.log('Hello视频开始播放');
+            }).catch(e => {
+                console.log('视频播放失败:', e);
+                // 如果播放失败，直接切换到stand视频
+                playStandVideo();
+            });
+            currentVideo = helloVideo;
+        }
+        
+        function onHelloVideoEnded() {
+            console.log('Hello视频播放完毕，开始朗读欢迎消息');
+            // 播放say视频并朗读初始欢迎消息
+            const welcomeMessage = '您好！欢迎来到灵山景区，我是您的智能导游小铭。灵山胜境，佛光普照，有什么可以帮助您的吗？';
+            speakResponse(welcomeMessage);
+        }
+        
+        function playStandVideo() {
+            console.log('开始播放Stand视频');
+            stopAllVideos();
+            standVideo.classList.add('active');
+            standVideo.currentTime = 0;
+            standVideo.play().catch(e => console.log('视频播放失败:', e));
+            currentVideo = standVideo;
+        }
+        
+        function playSayVideo() {
+            console.log('开始播放Say视频');
+            stopAllVideos();
+            sayVideo.classList.add('active');
+            sayVideo.currentTime = 0;
+            sayVideo.play().catch(e => console.log('视频播放失败:', e));
+            currentVideo = sayVideo;
+        }
+        
+        function stopAllVideos() {
+            console.log('停止所有视频');
+            [helloVideo, standVideo, sayVideo].forEach(video => {
+                video.classList.remove('active');
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+        
+
+        
+        // 页面加载时播放hello视频
+        window.addEventListener('load', function() {
+            console.log('页面加载完成');
+            playHelloVideo();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
